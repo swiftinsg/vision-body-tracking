@@ -9,9 +9,18 @@ import SwiftUI
 
 @main
 struct Vision_Body_Tracking_DemoApp: App {
+    
+    @State private var gameState = GameState.playing
+    
+    @State private var supplementalDescription: String?
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            Challenge2ContainerView(technology: "Vision & Machine Learning",
+                                    state: $gameState,
+                                    supplementalDescription: $supplementalDescription) {
+                ContentView(state: $gameState, supplementalDescription: $supplementalDescription)
+            }
         }
     }
 }
